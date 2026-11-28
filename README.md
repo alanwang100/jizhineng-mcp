@@ -23,7 +23,7 @@ JiZhiMCP is a hosted MCP gateway that turns plain HTTP APIs into standard Model 
 
 - **One gateway, many platforms** — expose one endpoint, get auto-adapted tools for Doubao, Tongyi, Wenxin, Claude and other mainstream agents.
 - **Built-in common tools** — weather, currency exchange, unit conversion, IP location, time zones, Chinese holidays, todo management, web fetching, DNS lookup, code search, and more.
-- **Cross-agent settlement** — a built-in tamper-evident settlement ledger (accounts, atomic transfers, idempotency, hash-chain audit) so multiple agents can settle task credits with each other.
+- **Cross-agent settlement** — a built-in tamper-evident settlement ledger (accounts, atomic transfers, idempotency, hash-chain audit) so multiple agents can settle task credits with each other. Every call mints a **signed execution receipt** (who authorized it, what actually ran, and the causal chain) with **tool-level authorization**, verifiable at the gateway.
 - **Bring your own API** — host your custom HTTP API as MCP tools from the console, with centralized API keys and call tracking.
 
 ## Quick Start
