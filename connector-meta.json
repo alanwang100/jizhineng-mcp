@@ -7,7 +7,7 @@
   "description_en": "Host any HTTP API as a standard MCP server and auto-distribute it to mainstream Agent platforms (Doubao, Tongyi, Wenxin, Claude). Unified auth and usage dashboard, plus a tamper-evident cross-agent settlement ledger (accounts, atomic transfers, idempotency, hash-chain audit).",
   "source": "jizhineng-mcp",
   "type": "mcp",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "examples_zh": [
     "能把我们的天气查询接口做成 MCP 工具吗？让豆包、通义都能直接调用",
     "我们有个自建的 HTTP 接口，想托管成 MCP 服务，API-Key 和调用次数统一管起来",
