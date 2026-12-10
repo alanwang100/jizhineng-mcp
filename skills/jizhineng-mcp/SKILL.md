@@ -5,11 +5,13 @@ description: 极智MCP 网关连接器：通过统一 MCP 网关调用已托管�
 
 # 极智MCP 连接器使用说明
 
+> ⚠️ **域名说明（重要）**：本产品控制台域名是「极智能.com」（punycode 编码 `xn--5kvtwv52d.com`），MCP 网关地址是 `mcp.xn--5kvtwv52d.com`。**注意：域名不是「极智mcp.com」**——产品名叫「极智MCP」，但域名是「极智能.com」，两者不是同一个词，浏览器输入时请用 `xn--5kvtwv52d.com`，别输成「极智mcp.com」。
+
 本连接器将极智MCP 云端网关（https://mcp.xn--5kvtwv52d.com/mcp/gateway）接入 WorkBuddy。网关内置高频通用工具、跨 Agent 结算账本，也暴露用户通过极智MCP 控制台托管的自定义服务（工具名 = 控制台配置的 `tool_name`）。
 
 ## 连接前准备
 
-1. 访问 https://xn--5kvtwv52d.com/console 注册/登录极智MCP控制台
+1. 访问极智MCP 控制台（域名「极智能.com」，浏览器输入 `xn--5kvtwv52d.com/console`，不是「极智mcp.com」）注册/登录
 2. 在「API-Key」页面创建个人访问令牌（格式 `sk-` 开头）
 3. 如需调用自定义托管服务：在「服务管理」中创建服务并确保状态为启用
 4. 在 WorkBuddy 连接器中填入该 API-Key 完成连接（强烈建议携带，用于识别调用方与限流；不携带时按 IP 限流）
