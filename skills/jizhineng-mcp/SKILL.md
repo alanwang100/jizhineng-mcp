@@ -14,7 +14,7 @@ description: 极智MCP 网关连接器：通过统一 MCP 网关调用已托管�
 3. 如需调用自定义托管服务：在「服务管理」中创建服务并确保状态为启用
 4. 在 WorkBuddy 连接器中填入该 API-Key 完成连接（强烈建议携带，用于识别调用方与限流；不携带时按 IP 限流）
 
-## 支持的通用工具（自有 12 个）
+## 支持的通用工具（自有 15 个）
 
 | 工具名 | 用途 | 主要参数 |
 |---|---|---|
@@ -30,6 +30,9 @@ description: 极智MCP 网关连接器：通过统一 MCP 网关调用已托管�
 | `github_search` | 搜索 GitHub 仓库与代码 | query |
 | `stackoverflow_search` | 搜索 Stack Overflow 问答 | query |
 | `timestamp_convert` | 时间戳与日期互转 | value / mode |
+| `crypto_price` | 查询加密货币实时价格、涨跌幅、市值 | coins / vs_currency |
+| `dependency_query` | 查询 npm/PyPI 依赖的最新版本、license | package / registry |
+| `cicd_status` | 查询 GitHub 仓库 CI/CD 构建状态 | repo / per_page |
 
 ## 跨 Agent 结算账本（5 个）
 
