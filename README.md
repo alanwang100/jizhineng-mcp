@@ -99,7 +99,7 @@ Ask your agent:
 | `ip_info` | IP info | ip |
 | `world_time` | World clock / timezone | timezone |
 
-> 21 tools total (17 first-party + 4 marketplace templates). The full live list with exact schemas is returned by `tools/list`. The gateway also exposes your custom hosted services.
+> 28 tools total (20 first-party + 4 marketplace + 4 custom-hosted). The full live list with exact schemas is returned by `tools/list`. The gateway also exposes your custom hosted services.
 
 ## Cross-Agent Settlement
 
