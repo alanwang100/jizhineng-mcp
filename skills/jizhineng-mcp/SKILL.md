@@ -108,6 +108,23 @@ description: 极智MCP 网关连接器：通过统一 MCP 网关调用已托管�
 
 每个工具的准确参数以 `tools/list` 返回的 `inputSchema` 为准。
 
+## A2A（Agent2Agent）协议接入
+
+除 MCP 外，本网关同样实现了 A2A（Agent2Agent）JSON-RPC v0.3.0 协议，供支持 A2A 的 Agent 平台（Google ADK、LangGraph、WorkBuddy A2A 客户端等）直接接入，复用同一套 24 个工具：
+
+- **发现端点（Agent Card）**：`https://mcp.xn--5kvtwv52d.com/.well-known/agent.json`（其中 `url` 字段即下方消息端点）
+- **消息端点**：`https://mcp.xn--5kvtwv52d.com/a2a`（JSON-RPC over HTTP POST）
+- **支持方法**：
+  | 方法 | 用途 |
+  |---|---|
+  | `message/send` | 同步发消息，返回 Task（`completed`/`failed`） |
+  | `message/stream` | SSE 流式（`submitted`→`working`→`artifact-update`→`completed`） |
+  | `tasks/get` | 查询任务状态 |
+  | `tasks/cancel` | 取消任务 |
+- **意图解析**：在消息 `parts` 里发 `data` part 显式声明工具：
+  `{"kind":"data","data":{"tool":"weather_query","arguments":{"city":"北京"}}}`；或直接发自然语言文本（支持天气/时间/汇率/币价/节假日/DNS/IP/GitHub/Hacker News 关键词路由）。
+- **错误码**：遵循 JSON-RPC 2.0（-32700 解析 / -32601 方法不存在 / -32602 参数错误）+ A2A 自定义码（-32001 任务不存在 / -32002 任务不可取消 / -32004 工具不存在 / -32005 内容类型不支持）。
+
 ## 错误码说明（统一 JSON-RPC 错误）
 
 | 错误码 | 含义 | 处理建议 |
@@ -121,7 +138,7 @@ description: 极智MCP 网关连接器：通过统一 MCP 网关调用已托管�
 
 ## 注意事项
 
-- 推荐携带 `Authorization: Bearer *** API-Key 即可自动附带
+- 推荐携带 API-Key（WorkBuddy 连接器填好 API-Key 后，请求头 `Authorization` 会自动附带该令牌）
 - 内置工具无需预先配置即可调用；自定义服务需在控制台创建并启用
 - 上游超时默认 30 秒
 - 额度/用量可在控制台查看
