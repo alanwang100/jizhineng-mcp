@@ -10,6 +10,8 @@
 
 > 📢 **News (Nov 2026)** — JiZhiMCP hit **100,000+ real tool calls/day** after its WorkBuddy launch — now a top-2 MCP application in China, spanning 13+ cities. Read the story → https://xn--5kvtwv52d.com/jizhineng-workbuddy.html
 
+> ⭐ **If JiZhiMCP saves you time, [star the repo](https://github.com/alanwang100/jizhineng-mcp) — it helps more developers find us.** 如果觉得有用，欢迎点个 Star ⭐
+
 
 
 
