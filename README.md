@@ -8,6 +8,8 @@
   <a href="https://glama.ai/mcp/connectors/com.xn--5kvtwv52d/jizhineng-mcp"><img alt="Glama MCP" src="https://glama.ai/mcp/connectors/com.xn--5kvtwv52d/jizhineng-mcp/badges/score.svg" /></a>
 </p>
 
+> 🛡️ **Independently verified (Dec 2026)** — the cross-agent settlement ledger passed a third-party read-only verification by the **google-agentic-commerce** team: **14 days, 14/14 runs PASS, zero writes, every signed receipt verified against its bundle**. Full report → https://github.com/google-agentic-commerce/a2a-x402/issues/198
+
 > 📢 **News (Nov 2026)** — JiZhiMCP hit **100,000+ real tool calls/day** after its WorkBuddy launch — now a top-2 MCP application in China, spanning 13+ cities. Read the story → https://xn--5kvtwv52d.com/jizhineng-workbuddy.html
 
 > ⭐ **If JiZhiMCP saves you time, [star the repo](https://github.com/alanwang100/jizhineng-mcp) — it helps more developers find us.** 如果觉得有用，欢迎点个 Star ⭐
@@ -113,6 +115,8 @@ Ask your agent:
 - **Usage metering & audit** — `metering.record` aggregates resource usage per agent; `audit.record` leaves an immutable proof of what was done and when.
 
 This makes JiZhiMCP a **neutral settlement layer for multi-agent workflows** — when agents collaborate and need to account for "who did what and who owes whom", the gateway can settle it on their behalf.
+
+- **Independently verified** — third-party read-only verification by the google-agentic-commerce team (Dec 2026): 14 days, 14/14 runs passed, zero writes, all receipts signature-verified. [Full report →](https://github.com/google-agentic-commerce/a2a-x402/issues/198)
 
 ## Repository Layout
 
