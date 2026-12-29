@@ -2,12 +2,12 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.alanwang100/jizhineng-mcp",
   "title": "JiZhiMCP",
-  "description": "Host any HTTP API as MCP tools with a tamper-evident cross-agent settlement ledger.",
+  "description": "Host any HTTP API as MCP tools with a tamper-evident cross-agent settlement ledger and a machine-economy contract layer (Ed25519-signed attestations).",
   "repository": {
     "url": "https://github.com/alanwang100/jizhineng-mcp",
     "source": "github"
   },
-  "version": "1.3.0",
+  "version": "1.4.0",
   "remotes": [
     {
       "type": "streamable-http",
