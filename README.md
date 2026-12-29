@@ -73,12 +73,15 @@ Ask your agent:
 |---|---|---|
 | `weather_query` | Real-time weather & forecast | city / latitude / longitude / days |
 | `currency_convert` | Currency exchange conversion | amount / from / to |
+| `crypto_price` | Real-time crypto prices, 24h/7d change, market cap | coins / vs_currency |
 | `unit_convert` | Unit conversion (length/weight/temp...) | value / from / to |
 | `holiday_cn` | Chinese public holidays | year / month |
 | `time_now` | Current time in a timezone | timezone / city |
 | `ip_locate` | IP geolocation & network info | ip |
 | `dns_lookup` | DNS records (A/AAAA/CNAME/MX/TXT/NS) | domain / type |
 | `github_search` | Search GitHub repos & code | query |
+| `cicd_status` | GitHub Actions CI/CD run status | repo |
+| `dependency_query` | Query npm/PyPI package versions & metadata | package / registry |
 | `stackoverflow_search` | Search Stack Overflow Q&A | query |
 | `timestamp_convert` | Timestamp ↔ date conversion | value / mode |
 | `web_fetch` | Fetch web page content | url |
@@ -103,7 +106,28 @@ Ask your agent:
 | `ip_info` | IP info | ip |
 | `world_time` | World clock / timezone | timezone |
 
-> 24 tools total (20 first-party + 4 marketplace). The full live list with exact schemas is returned by `tools/list`. The gateway also exposes your custom hosted services.
+### Machine-economy contract layer (NEW)
+
+| Tool | Purpose | Main params |
+|---|---|---|
+| `propose_contract` | Lock an acceptance spec (acceptanceSpec) for a tool call; returns contract_id + spec_hash | tool_name / arguments / acceptance_spec |
+| `execute_contract` | Execute the locked contract, run spec assertions, and mint an Ed25519-signed attestation (idempotent) | contract_id |
+| `verify_attestation` | Independently verify an attestation's signature & content hash (by_id or raw) | mode / attestation_id / payload / signature / key_id |
+
+> **27 tools total (23 first-party + 4 marketplace).** The full live list with exact schemas is returned by `tools/list`. The gateway also exposes your custom hosted services.
+
+## Machine-Economy Contract Layer (可验证履约证明)
+
+极智MCP 内置一套**机器经济合约层**，让 Agent 之间的任务执行可验证、可仲裁、可审计：
+
+- **propose_contract** — 锁定验收规约（acceptanceSpec），返回 `spec_hash`。验收标准被哈希锁定，事后不可篡改。
+- **execute_contract** — 执行目标工具 + 自动跑规约断言（contains / regex / json_schema / length / range / hash，支持 `field` 点路径取值）+ **Ed25519 签名出证（attestation）**。幂等：重复执行返回同一份出证，不重复产生副作用。
+- **verify_attestation** — 下游 Agent/网关/仲裁用网关公开公钥（见 `/.well-known/agent.json` 的 `verificationKeys`）独立验签，**无需信任服务端**。
+- **失败也出证** — 工具执行失败或规约校验失败时，attestation 记录 `outcome=fail` + 具体原因，履约失败同样是可审计证据。
+
+This turns JiZhiMCP into a **verifiable-fulfillment layer for the machine economy** — when agents transact, the gateway can prove "what was authorized, what actually ran, and whether it met the agreed acceptance spec," all independently verifiable.
+
+- **Independently verified** — third-party read-only verification by the google-agentic-commerce team (Dec 2026): 14 days, 14/14 runs passed, zero writes, all receipts signature-verified. [Full report →](https://github.com/google-agentic-commerce/a2a-x402/issues/198)
 
 ## Cross-Agent Settlement
 
