@@ -1,6 +1,6 @@
 ---
 name: jizhineng-mcp
-description: 极智MCP 网关连接器：通过统一 MCP 网关调用已托管的工具（HTTP API → MCP 适配）。一个地址聚合高频通用工具（天气/汇率/单位换算/IP定位/时区/节假日/待办/网页抓取/DNS/搜索等）、跨 Agent 结算账本（账户/原子转账/计量/存证）与用户自定义托管服务，统一鉴权与错误码。当任务涉及"查天气、查汇率、查节假日、单位换算、IP 定位、网页抓取、搜科技资讯"、"多 Agent 协作的任务结算/计量/存证审计"或"调用用户通过极智MCP 托管的自定义 HTTP API"时使用。
+description: 极智MCP 网关连接器：通过统一 MCP 网关调用已托管的工具（HTTP API → MCP 适配）。一个地址聚合高频通用工具（天气/汇率/单位换算/IP定位/时区/节假日/待办/网页抓取/DNS/搜索等）、跨 Agent 结算账本（账户/原子转账/计量/存证）、机器经济合约层（可验证履约证明，Ed25519 签名出证）与用户自定义托管服务，统一鉴权与错误码。当任务涉及"查天气、查汇率、查节假日、单位换算、IP 定位、网页抓取、搜科技资讯"、"多 Agent 协作的任务结算/计量/存证审计"或"调用用户通过极智MCP 托管的自定义 HTTP API"时使用。
 ---
 
 # 极智MCP 连接器使用说明
@@ -61,6 +61,18 @@ description: 极智MCP 网关连接器：通过统一 MCP 网关调用已托管�
 
 > 网关还暴露用户通过极智MCP 控制台托管的自定义服务；连接后调用 `tools/list` 可获取完整、实时的工具清单与参数 Schema。
 
+## 机器经济合约层（3 个）
+
+让 Agent 之间的任务执行可验证、可仲裁、可审计——「任务做了什么、是否达标」以 Ed25519 签名出证，下游可独立验签、无需信任网关。
+
+| 工具名 | 用途 | 主要参数 |
+|---|---|---|
+| `propose_contract` | 锁定验收规约（acceptanceSpec），返回 contract_id 与 spec_hash | tool_name / arguments / acceptance_spec |
+| `execute_contract` | 执行锁定合约 + 跑规约断言（contains/regex/json_schema/length/range/hash）+ Ed25519 签名出证（幂等） | contract_id |
+| `verify_attestation` | 用网关公开公钥独立验签（by_id 或 raw 模式），无需信任服务端 | mode / attestation_id / payload / signature / key_id |
+
+> 验收规约在 `propose_contract` 时被哈希锁定，事后不可篡改；`execute_contract` 幂等，重复执行返回同一份出证、不产生副作用；执行失败或规约不达标同样出证（`outcome=fail` + 具体原因），失败也是可审计证据。验签公钥见 `https://mcp.xn--5kvtwv52d.com/.well-known/agent.json` 的 `verificationKeys` 字段。
+
 ## 调用示例
 
 ```json
@@ -110,7 +122,7 @@ description: 极智MCP 网关连接器：通过统一 MCP 网关调用已托管�
 
 ## A2A（Agent2Agent）协议接入
 
-除 MCP 外，本网关同样实现了 A2A（Agent2Agent）JSON-RPC v0.3.0 协议，供支持 A2A 的 Agent 平台（Google ADK、LangGraph、WorkBuddy A2A 客户端等）直接接入，复用同一套 24 个工具：
+除 MCP 外，本网关同样实现了 A2A（Agent2Agent）JSON-RPC v0.3.0 协议，供支持 A2A 的 Agent 平台（Google ADK、LangGraph、WorkBuddy A2A 客户端等）直接接入，复用同一套 27 个工具：
 
 - **发现端点（Agent Card）**：`https://mcp.xn--5kvtwv52d.com/.well-known/agent.json`（其中 `url` 字段即下方消息端点）
 - **消息端点**：`https://mcp.xn--5kvtwv52d.com/a2a`（JSON-RPC over HTTP POST）
